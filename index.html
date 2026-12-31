@@ -498,6 +498,209 @@ header,.mobile-bar{
   100%{transform:scale(1);color:#fff;text-shadow:none}
 }
 
+/* ===== Alignment + Android performance pass =====
+   One gutter, one button height, equal paired buttons, equal-height
+   card rows, and far fewer backdrop blurs. Glass over a solid
+   background (price cards, light cards, tabs, pills) gains nothing
+   from backdrop-filter, so it is removed there on every device;
+   on touch screens the remaining glass (header, bottom bar, hero)
+   uses a small blur over a deeper tint, which Android Chrome can
+   repaint while scrolling without lag. Desktop keeps the richer
+   liquid glass. No logo mark: the shop name alone in the header. */
+:root{--gutter:20px;--btn-h:56px;--radius-sm:14px}
+@media(max-width:560px){:root{--gutter:16px}}
+html{scroll-padding-top:80px}
+body{padding-bottom:calc(76px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+@media(min-width:1081px){body{padding-bottom:0}}
+.wrap{padding-left:var(--gutter);padding-right:var(--gutter)}
+section{padding:clamp(44px,7vw,72px) 0;scroll-margin-top:78px}
+.sec-head{margin-bottom:34px}
+.sec-head h2{line-height:1.32}
+.rule{margin-bottom:18px}
+.split .rule{margin-bottom:18px}
+
+/* Header: shop name only, vertically centred with the language switch */
+.hbar{min-height:66px;padding-top:10px;padding-bottom:10px;
+  padding-left:max(var(--gutter),env(safe-area-inset-left,0px));
+  padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.brand{gap:0;min-height:46px}
+.brand>span{display:flex;flex-direction:column;justify-content:center;gap:1px}
+.brand b{font-size:1.24rem;line-height:1.2;letter-spacing:.01em}
+.brand small{font-size:.78rem;line-height:1.3}
+nav.main a{padding:10px;line-height:1.3}
+.hcall{min-height:48px;padding:10px 18px;line-height:1.3}
+.hcall svg,.btn svg,.mobile-bar svg{display:block;flex:none}
+.lang{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.10))}
+.lang button{min-width:0;min-height:40px;padding:7px 16px;line-height:1.3;white-space:nowrap;
+  display:flex;align-items:center;justify-content:center}
+
+/* Buttons: one height, centred text, equal width when paired */
+.btn{min-height:var(--btn-h);padding:14px 24px;line-height:1.3;transition:transform .15s ease}
+.btn:active{transform:scale(.985)}
+.cta-row,.share-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(250px,100%),1fr));
+  gap:12px;width:100%;max-width:680px;margin-left:auto;margin-right:auto;align-items:stretch}
+.share-row{margin-top:24px}
+.hero .cta-row{max-width:640px}
+.split .cta-row{max-width:560px;margin-left:0;margin-right:0}
+.cta-row .btn,.hero .cta-row .btn,#sell .cta-row .btn,.branch-panel .cta-row .btn,.share-row .btn{
+  width:100%;height:100%;max-width:none;flex:none}
+#wholesale .btn,.insta .btn{min-width:min(290px,100%);padding-left:28px;padding-right:28px}
+.form-card .btn{min-height:58px}
+
+/* Hero: caption box keeps one width, dots centred against it */
+.hero-in{padding-left:var(--gutter);padding-right:var(--gutter)}
+.hero .place{display:inline-flex;align-items:center;justify-content:center;min-height:42px;
+  padding:9px 18px;line-height:1.45;text-wrap:balance}
+.hero .chips li{display:flex;align-items:center;justify-content:center;min-height:44px;padding:9px 18px;line-height:1.35}
+.hero-controls{align-items:center;
+  padding-left:max(var(--gutter),env(safe-area-inset-left,0px));
+  padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.slide-caption{min-width:212px;padding:14px 20px}
+.hero-dots{padding:7px 12px}
+.hero-dots button{min-width:34px;min-height:34px;padding:6px 4px}
+.slides{will-change:auto;transition:transform .9s cubic-bezier(.32,.72,0,1)}
+
+/* Cards: equal-height rows, consistent padding and gaps */
+.price-grid,.grid,.steps,.why,.loc-grid{gap:20px}
+.price-grid{grid-auto-rows:1fr}
+@media(min-width:640px){.grid,.why{grid-auto-rows:1fr}}
+@media(min-width:861px){.steps,.loc-grid{grid-auto-rows:1fr}}
+.price-card{display:flex;flex-direction:column;align-items:center;padding:24px 18px;
+  background:linear-gradient(150deg,rgba(255,255,255,.24),rgba(255,255,255,.10) 55%,rgba(255,255,255,.15));
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(0,0,0,.24)}
+.price-card h3{line-height:1.3}
+.price-card .amount{margin:12px 0 4px}
+.price-card .src{margin:auto 0 0;padding-top:12px}
+.branch-rate{padding:28px 24px;
+  background:linear-gradient(150deg,rgba(255,255,255,.20),rgba(255,255,255,.08));
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(0,0,0,.24)}
+.branch-tabs{display:grid;grid-template-columns:1fr 1fr;align-items:stretch;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.10))}
+.branch-tabs button{min-height:52px;padding:10px 12px;line-height:1.3;
+  display:flex;align-items:center;justify-content:center}
+.updated-pill{display:inline-flex;align-items:center;justify-content:center;min-height:38px;padding:8px 18px;line-height:1.35;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  background:linear-gradient(135deg,rgba(255,255,255,.24),rgba(255,255,255,.10))}
+.calc{padding:28px 24px}
+.calc-result{min-height:56px;padding:10px 16px;border-radius:var(--radius-sm)}
+.pcard .body{padding:22px 20px 24px;gap:9px}
+.pcard .market-line{width:100%;justify-content:center;text-align:center;line-height:1.4;padding:7px 12px;font-size:.9rem}
+@media(min-width:640px){.pcard .market-line{min-height:52px}}
+.pcard .actions,.loc .actions{grid-auto-rows:1fr;gap:10px}
+.pcard .actions{margin-top:16px}
+.pcard .btn,.loc .btn{width:100%;height:100%;min-height:var(--btn-h);padding:12px 10px}
+.step,.wcard{padding:28px 24px}
+.loc{padding:28px 24px}
+.loc .actions{padding-top:22px}
+.market-line{display:inline-flex;align-items:center;min-height:36px;padding:6px 14px;line-height:1.4}
+.pcard,.step,.wcard,.loc,.form-card,.calc,details{
+  background:linear-gradient(155deg,var(--sheen),transparent 55%),var(--card);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 8px 22px rgba(18,59,42,.10)}
+@media (prefers-color-scheme:dark){
+  .pcard,.step,.wcard,.loc,.form-card,.calc,details{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 8px 22px rgba(0,0,0,.36)}
+}
+details{border-radius:var(--radius-sm)}
+summary{padding:18px 20px;line-height:1.45}
+details .ans{padding:0 20px 20px;line-height:1.65}
+.alert,.stale-note{border-radius:var(--radius-sm);padding:16px 20px;line-height:1.55}
+.split{gap:36px}
+.tick-list{gap:14px;margin-bottom:28px}
+.tick-list li{align-items:flex-start;line-height:1.5}
+.tick-list svg{margin-top:3px}
+footer{padding:56px 0 36px}
+footer .cols{gap:32px}
+footer ul a{min-height:38px;line-height:1.4}
+
+/* Form controls: same height and chevron on Android and iOS */
+.form-card{padding:32px 28px}
+.fgrid{gap:18px}
+label{margin-bottom:8px;line-height:1.4}
+input,select,textarea{min-height:56px;padding:13px 16px;line-height:1.45;border-radius:var(--radius-sm)}
+textarea{min-height:104px;padding:14px 16px}
+select{-webkit-appearance:none;appearance:none;padding-right:44px;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23123b2a' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 16px center;background-size:18px}
+@media (prefers-color-scheme:dark){
+  select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' viewBox='0 0 24 24' fill='none' stroke='%23e3c37c' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+}
+input[type="number"]{-moz-appearance:textfield;appearance:textfield}
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.seg{gap:10px}
+.seg label{display:block;height:100%}
+.seg span{height:100%;min-height:56px;padding:10px 12px;line-height:1.35;border-radius:var(--radius-sm)}
+.err{border-radius:var(--radius-sm);padding:14px 18px;line-height:1.5}
+
+/* Bottom bar: three equal buttons, icons and text centred */
+.mobile-bar{gap:8px;padding-top:10px;
+  padding-left:max(var(--gutter),env(safe-area-inset-left,0px));
+  padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.mobile-bar a{min-height:56px;padding:0 6px;border-radius:var(--radius-sm);line-height:1.25;font-size:1rem}
+.mobile-bar svg{width:20px;height:20px}
+
+/* Price ticker without paint-heavy text shadows */
+.amount.counting .price-num{text-shadow:none}
+@keyframes priceSettle{
+  0%{transform:scale(1.08);color:var(--gold-soft)}
+  100%{transform:scale(1);color:#fff}
+}
+
+/* Touch screens (Android Chrome, iOS Safari): cheaper glass.
+   Deeper tint + 10px blur keeps the liquid-glass look and text
+   contrast, but repaints fast enough for smooth scrolling. */
+@media (hover:none) and (max-width:1080px){
+  :root{--shadow:0 6px 18px rgba(18,59,42,.11)}
+  header{background:linear-gradient(135deg,rgba(24,74,52,.92),rgba(12,43,30,.88));
+    -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 6px 20px rgba(12,43,30,.25)}
+  .mobile-bar{background:linear-gradient(135deg,rgba(24,74,52,.92),rgba(12,43,30,.88));
+    -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 -6px 20px rgba(0,0,0,.25)}
+  .hero .place,.hero .chips li,.btn-ghost,.hero-arrow,.slide-caption,.hero-dots{
+    background:linear-gradient(135deg,rgba(18,59,42,.55),rgba(12,43,30,.38));
+    -webkit-backdrop-filter:blur(10px) saturate(150%);backdrop-filter:blur(10px) saturate(150%);
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 8px 22px rgba(0,0,0,.22)}
+  .btn-gold,.btn-wa,.mobile-bar .call,.mobile-bar .wa{
+    box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 6px 16px rgba(0,0,0,.16)}
+}
+
+/* Phones: tighter, even spacing that fits 320px screens */
+@media(max-width:560px){
+  .hbar{min-height:62px;padding-top:8px;padding-bottom:8px;gap:10px}
+  .brand b{font-size:1.04rem}
+  .lang button{padding:7px 10px;font-size:.9rem}
+  .sec-head{margin-bottom:30px}
+  .hero-in{padding-top:44px;padding-bottom:128px}
+  .cta-row,.share-row{gap:10px}
+  .price-grid{gap:14px}
+  .grid,.steps,.why,.loc-grid{gap:16px}
+  .price-card{padding:20px 14px}
+  .price-card .detail{font-size:.92rem;line-height:1.55}
+  .branch-rate,.calc{padding:24px 16px}
+  .form-card{padding:24px 16px}
+  .step,.wcard,.loc{padding:24px 20px}
+  .pcard .body{padding:20px 18px 22px}
+  .slide-caption{min-width:150px;padding:12px 16px}
+  .mobile-bar a{font-size:.97rem;gap:7px}
+}
+@media(max-width:380px){
+  .hbar{padding-left:12px;padding-right:12px;gap:8px}
+  .brand b{font-size:.95rem}
+  .lang button{padding:7px 8px;font-size:.85rem;min-height:38px}
+  .slide-caption{min-width:132px}
+  .hero-dots{padding:6px 8px}
+  .hero-dots button{min-width:26px;min-height:32px}
+  .mobile-bar a{font-size:.92rem;gap:5px}
+  .mobile-bar svg{width:18px;height:18px}
+}
+
 /* --- Fallback: no backdrop-filter (older browsers) --- */
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
   header,.mobile-bar{background:rgba(12,43,30,.97)}
@@ -555,7 +758,6 @@ header,.mobile-bar{
 <header>
   <div class="hbar">
     <a class="brand" href="#home" aria-label="Konickal Traders">
-      <span class="mark" aria-hidden="true">കോ</span>
       <span><b>Konickal Traders</b><small data-ml="മാങ്ങാത്തൊട്ടി · കാഞ്ഞിക്കുഴി" data-en="Mangathotti · Kanjikuzhy">മാങ്ങാത്തൊട്ടി · കാഞ്ഞിക്കുഴി</small></span>
     </a>
     <nav class="main" aria-label="Main">
@@ -1292,25 +1494,38 @@ header,.mobile-bar{
         }
       }
     }
-    function animate(el, i){
-      var target = parseFloat(el.getAttribute("data-price"));
-      if(!(target > 0)) return;
-      if(reducedMotion || !window.requestAnimationFrame){ el.textContent = inr(target); return; }
-      var box = amountOf(el);
-      if(box) box.classList.add("counting");
-      var duration = 1200 + i * 110;   /* 1.20s - 1.53s per price */
-      var delay = i * 70;              /* slight stagger, all done < 1.8s */
-      var startValue = target * 0.68;
+    /* One shared animation loop for all four prices (not one per
+       price), and the text is only rewritten when the displayed
+       rupee value actually changes — far less repaint work on
+       Android while the numbers count. */
+    function animateAll(){
+      var items = [];
+      nums.forEach(function(el){
+        var target = parseFloat(el.getAttribute("data-price"));
+        if(!(target > 0)) return;
+        if(reducedMotion || !window.requestAnimationFrame){ el.textContent = inr(target); return; }
+        var box = amountOf(el);
+        if(box) box.classList.add("counting");
+        items.push({el:el, target:target, startValue:target * 0.68, last:"", done:false});
+      });
+      if(!items.length) return;
       var startTime = null;
       function frame(now){
-        if(startTime === null) startTime = now + delay;
-        var p = (now - startTime) / duration;
-        if(p < 0){ requestAnimationFrame(frame); return; }
-        if(p >= 1){ settle(el, target); return; }
-        var eased = 1 - Math.pow(1 - p, 4);
-        var wobble = Math.sin(p * Math.PI * 5) * (1 - p) * (1 - p) * target * 0.012;
-        el.textContent = inr(startValue + (target - startValue) * eased + wobble);
-        requestAnimationFrame(frame);
+        if(startTime === null) startTime = now;
+        var allDone = true;
+        items.forEach(function(it, i){
+          if(it.done) return;
+          var duration = 1200 + i * 110;   /* 1.20s - 1.53s per price */
+          var p = (now - startTime - i * 70) / duration;  /* slight stagger, all done < 1.8s */
+          if(p >= 1){ it.done = true; settle(it.el, it.target); return; }
+          allDone = false;
+          if(p < 0) return;
+          var eased = 1 - Math.pow(1 - p, 4);
+          var wobble = Math.sin(p * Math.PI * 5) * (1 - p) * (1 - p) * it.target * 0.012;
+          var text = inr(it.startValue + (it.target - it.startValue) * eased + wobble);
+          if(text !== it.last){ it.last = text; it.el.textContent = text; }
+        });
+        if(!allDone) requestAnimationFrame(frame);
       }
       requestAnimationFrame(frame);
     }
@@ -1321,7 +1536,7 @@ header,.mobile-bar{
       if(done || !entries[0].isIntersecting) return;
       done = true;
       io.disconnect();
-      nums.forEach(animate);
+      animateAll();
     }, {threshold: 0.25, rootMargin: "0px 0px -8% 0px"});
     io.observe(grid || nums[0]);
   })();
@@ -1559,7 +1774,7 @@ header,.mobile-bar{
 
     // Swipe: the banner follows your finger, then glides to the next
     // slide (or settles back). Vertical page scroll still works.
-    var startX = null, dragX = 0, dragging = false, suppressClick = false;
+    var startX = null, dragX = 0, dragging = false, suppressClick = false, dragRaf = false;
     hero.addEventListener("pointerdown", function(e){
       dragPause = true;
       if(animating || (e.target.closest && e.target.closest("a,button"))) return;
@@ -1569,9 +1784,16 @@ header,.mobile-bar{
       if(startX === null) return;
       dragX = e.clientX - startX;
       if(!dragging && Math.abs(dragX) > 8) dragging = true;
-      if(dragging && !reduced){
-        track.style.transition = "none";
-        track.style.transform = "translate3d(calc(-" + (index * 100) + "% + " + dragX + "px),0,0)";
+      if(dragging && !reduced && !dragRaf){
+        /* One transform update per frame, however many pointer
+           events Android fires in between. */
+        dragRaf = true;
+        requestAnimationFrame(function(){
+          dragRaf = false;
+          if(startX === null || !dragging) return;
+          track.style.transition = "none";
+          track.style.transform = "translate3d(calc(-" + (index * 100) + "% + " + dragX + "px),0,0)";
+        });
       }
     }, {passive: true});
     function endDrag(){
