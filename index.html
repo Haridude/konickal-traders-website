@@ -748,6 +748,51 @@ input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0
     -webkit-backdrop-filter:none;backdrop-filter:none}
   a{color:#000;text-decoration:none}
 }
+
+/* ===== Stable hero layout across slides =====
+   The caption card and dots pill are one fixed size on every slide,
+   sized for the longest name ("Green Cardamom" / "Black Pepper"
+   over two lines), with the name vertically centred in the space
+   reserved for two lines — so "Coffee" and "Green Cardamom" occupy
+   exactly the same box and nothing shifts when the slide changes,
+   in Malayalam or English, on Android or iOS. The headline is
+   likewise held to a fixed number of lines, and the product line
+   wraps as two balanced lines instead of stranding "· Nutmeg". */
+.hero-in{padding-bottom:164px}
+.hero h1{font-size:clamp(2.25rem,6.4vw,4.25rem);line-height:1.3;min-height:1.3em;
+  display:flex;align-items:center;justify-content:center;text-align:center;text-wrap:balance}
+.hero .products-line{line-height:1.5;text-wrap:balance}
+.hero-controls{align-items:center;gap:14px}
+.slide-caption{flex:0 0 auto;width:252px;height:128px;min-width:0;
+  display:flex;flex-direction:column;justify-content:center;padding:14px 20px}
+.slide-caption .cap-name{font-size:1.72rem;min-height:2.4em;display:flex;align-items:center;text-wrap:balance}
+.slide-caption .cap-sub{white-space:nowrap;line-height:1.35}
+.hero-dots{flex:0 0 auto;width:176px;height:50px;padding:6px 12px;
+  justify-content:space-between}
+.hero-dots button{flex:0 0 auto;width:34px;min-width:34px;height:36px;min-height:36px;padding:0}
+@media(max-width:560px){
+  .hero-in{padding-bottom:150px}
+  /* Longest heading ("Have black pepper to sell?") fits two lines;
+     two lines are always reserved, so buttons never move. */
+  .hero h1{font-size:clamp(1.8rem,8.6vw,2.35rem);line-height:1.38;min-height:2.76em}
+  /* Two balanced lines in both languages, height reserved. */
+  .hero .products-line{font-size:.98rem;letter-spacing:.01em;max-width:340px;
+    min-height:3em;display:flex;align-items:center;justify-content:center}
+  .slide-caption{width:176px;height:114px;padding:12px 16px}
+  .slide-caption .cap-name{font-size:1.42rem}
+  .hero-dots{width:146px;height:48px;padding:6px 10px}
+  .hero-dots button{width:28px;min-width:28px;height:34px;min-height:34px}
+  .hero-dots button[aria-current="true"] span{width:28px}
+}
+@media(max-width:380px){
+  .hero-controls{gap:10px}
+  .slide-caption{width:150px;height:104px;padding:11px 14px}
+  .slide-caption .cap-name{font-size:1.26rem}
+  .slide-caption .cap-sub{font-size:.7rem;letter-spacing:.06em}
+  .hero-dots{width:122px;height:46px;padding:5px 8px}
+  .hero-dots button{width:24px;min-width:24px;height:32px;min-height:32px}
+  .hero-dots button[aria-current="true"] span{width:24px}
+}
 </style>
 </head>
 <body>
